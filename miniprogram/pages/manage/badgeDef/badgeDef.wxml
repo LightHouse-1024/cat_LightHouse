@@ -1,0 +1,28 @@
+<!--pages/manage/badgeDef/badgeDef.wxml-->
+<block wx:if="{{auth}}">
+  <view class="buttons">
+    <button class="primary" bindtap="onAdd">新增徽章</button>
+    <button class="primary" bindtap="onBadgeCode">徽章兑换码</button>
+  </view>
+
+  <view class="section-title">当前徽章列表 ({{badgeDefs.length}})</view>
+
+  <view class="badge" wx:for="{{badgeDefs}}" wx:key="_id">
+    <image src="{{item.img}}" mode="aspectFill" />
+    <view class="badge-info">
+      <view class="badge-name"><text class="badge-level-tag badge-level-{{item.level}}">[{{item.level}}级]</text> {{item.name}}</view>
+      <view class="badge-desc">徽章描述：{{item.desc}}</view>
+      <view class="badge-desc">榜单标语：{{item.rank_desc}}</view>
+      <view class="badge-meta">
+        <text class="badge-count">现存数量：{{item.count}}</text>
+        <text class="badge-date">创建时间：{{item.create_date}}</text>
+      </view>
+    </view>
+    <view class="modify-btn" bindtap="onEdit" data-id="{{item._id}}">修改</view>
+  </view>
+  <view wx:if="{{!badgeDefs.length}}" class="empty-tip">暂无徽章定义，请点击"新增徽章"创建</view>
+  <view style="height: 1rpx;"></view>
+</block>
+
+<!-- 未授权提示 -->
+<no-auth wx:else tip-text="{{tipText}}"></no-auth>

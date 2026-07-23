@@ -1,0 +1,63 @@
+server:
+  port: 8017
+  servlet:
+    encoding:
+      charset: utf-8
+      enabled: true
+      force: true
+
+springdoc:
+  api-docs:
+    enabled: true  # 开启接口文档
+  swagger-ui:
+    enabled: true  # 开启UI页面
+    tagsSorter: alpha  # 标签按字母排序
+    operationsSorter: method  # 接口按请求方法排序
+#  packages-to-scan: com.example.demo.controller  # 只扫描controller包
+
+spring:
+  # 环境激活配置（默认dev，可通过启动参数-Dspring.profiles.active=xxx覆盖）
+  profiles:
+    # local 对应已被 gitignore 的 application-local.yml（放真实密钥）
+    active: dev,local
+
+  # 文件上传通用配置
+  servlet:
+    multipart:
+      max-file-size: 521MB
+      max-request-size: 512MB
+
+  # 缓存核心配置（Redis）
+  cache:
+    type: none
+
+  # 动态数据源框架通用配置
+  datasource:
+    dynamic:
+      hikari:
+        max-lifetime: 120000        # 连接最大生命周期2分钟
+
+# MyBatis Plus 全局配置
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true  # 下划线转驼峰
+    cache-enabled: false                # 关闭二级缓存
+  mapper-locations:                     # Mapper XML文件扫描路径
+    - classpath*:/mapper/*.xml
+    - classpath*:/dao/**/*.xml
+    - classpath*:/cloud/explorer/basic/dao/mapper/xml/*.xml
+    - classpath*:mapper/**/*.xml
+  type-aliases-package:                 # 实体类别名扫描包
+    cloud.explorer.basic.entity,
+    cloud.explorer.basic.dao.entity
+  global-config:
+    db-config:
+      id-type: auto                     # 主键自增
+      column-format: "%s"
+      table-format: "%s"
+
+# 日志配置
+logging:
+  level:
+    org.springframework.web: INFO       # Web日志级别
+    org.springframework.context.annotation: INFO  # 上下文日志级别

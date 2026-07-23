@@ -1,0 +1,11 @@
+{
+  "name": "cat-lighthouse",
+  "private": true,
+  "description": "Root scripts for Tangshi cat genealogy (MySQL migration)",
+  "scripts": {
+    "migrate": "node database/migrate.js"
+  },
+  "dependencies": {
+    "mysql2": "^3.22.5"
+  }
+}

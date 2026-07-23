@@ -1,0 +1,12 @@
+<view class='block'>
+  <view class='title'>开发团队</view>
+  <view class='desc'>
+    <text>{{text_cfg.dev_team.team}}</text>
+  </view>
+</view>
+
+
+
+
+
+<view style="height: 20rpx;"></view>
