@@ -1,0 +1,73 @@
+# Windows
+[Dd]esktop.ini
+Thumbs.db
+$RECYCLE.BIN/
+
+# macOS
+.DS_Store
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+
+# IDE
+.idea/
+**/.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/*
+!.vscode/extensions.json
+.trae
+.workbuddy
+
+# Node.js
+node_modules/
+**/node_modules/
+miniprogram_npm/
+**/miniprogram_npm/
+package-lock.json
+miniprogram/package-lock.json
+cloudfunctions/package-lock.json
+
+# WeChat DevTools private
+project.private.config.json
+miniprogram/appSecret.js
+miniprogram/signKey.js
+.secret.yaml
+.app.yaml
+
+# Maven / Java build
+**/target/
+*.class
+*.jar
+*.war
+*.ear
+hs_err_pid*
+replay_pid*
+
+# Local secrets & overrides (never commit real keys)
+**/application-local.yml
+**/application-local.yaml
+**/application-prod.yml
+**/application-prod.yaml
+database/app_secret.json
+.env
+.env.*
+!.env.example
+
+# Migration dumps / exported PII (keep init_mysql.sql & migrate.js)
+database/*.json
+!database/*.example.json
+
+# Packaged cloud-function artifacts
+functionsEMAS/*.zip
+**/*.zip
+
+# Logs & temp
+*.log
+logs/
+tmp/
+temp/
+*.swp
+*~
