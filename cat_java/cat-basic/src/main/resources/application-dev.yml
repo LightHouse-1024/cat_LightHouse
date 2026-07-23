@@ -35,21 +35,6 @@ spring:
           password: root
           driver-class-name: com.mysql.cj.jdbc.Driver
           type: com.zaxxer.hikari.HikariDataSource
-#        slave:
-#            url: jdbc:oracle:thin:@//10.195.152.199:1521/mis
-#            username: mis
-#            password: mis
-#            driver-class-name: oracle.jdbc.OracleDriver
-#            type: com.zaxxer.hikari.HikariDataSource
-#            hikari:
-#              connection-test-query: SELECT 1 FROM DUAL
-#              max-pool-size: 15
-#              minimum-idle: 2
-#              connection-timeout: 10000
-#              validation-timeout: 5000
-#              idle-timeout: 60000
-#              max-lifetime: 1800000
-#              leak-detection-threshold: 30000
 
   # Redis配置（成都环境）
 #  data:
